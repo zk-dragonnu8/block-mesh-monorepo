@@ -7,16 +7,33 @@
 
 import * as beet from '@metaplex-foundation/beet'
 import * as web3 from '@solana/web3.js'
+import {
+  CreateProviderNodeArgs,
+  createProviderNodeArgsBeet,
+} from '../types/CreateProviderNodeArgs'
 
 /**
  * @category Instructions
  * @category CreateProviderNode
  * @category generated
  */
-export const createProviderNodeStruct = new beet.BeetArgsStruct<{
-  instructionDiscriminator: number[] /* size: 8 */
-}>(
-  [['instructionDiscriminator', beet.uniformFixedSizeArray(beet.u8, 8)]],
+export type CreateProviderNodeInstructionArgs = {
+  args: CreateProviderNodeArgs
+}
+/**
+ * @category Instructions
+ * @category CreateProviderNode
+ * @category generated
+ */
+export const createProviderNodeStruct = new beet.BeetArgsStruct<
+  CreateProviderNodeInstructionArgs & {
+    instructionDiscriminator: number[] /* size: 8 */
+  }
+>(
+  [
+    ['instructionDiscriminator', beet.uniformFixedSizeArray(beet.u8, 8)],
+    ['args', createProviderNodeArgsBeet],
+  ],
   'CreateProviderNodeInstructionArgs'
 )
 /**
@@ -44,16 +61,20 @@ export const createProviderNodeInstructionDiscriminator = [
  * Creates a _CreateProviderNode_ instruction.
  *
  * @param accounts that will be accessed while the instruction is processed
+ * @param args to provide as instruction data to the program
+ *
  * @category Instructions
  * @category CreateProviderNode
  * @category generated
  */
 export function createCreateProviderNodeInstruction(
   accounts: CreateProviderNodeInstructionAccounts,
+  args: CreateProviderNodeInstructionArgs,
   programId = new web3.PublicKey('GzscdwWG2FwpA6iqB6yYKEESvvw773c1iAzmJatXLcve')
 ) {
   const [data] = createProviderNodeStruct.serialize({
     instructionDiscriminator: createProviderNodeInstructionDiscriminator,
+    ...args,
   })
   const keys: web3.AccountMeta[] = [
     {
