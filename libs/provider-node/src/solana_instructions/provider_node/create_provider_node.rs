@@ -22,7 +22,6 @@ pub fn create_provider_node_instruction(
         rent: sysvar::rent::ID,
     };
     let accounts = accounts.to_account_metas(None);
-
     let args = blockmesh_program_instruction::CreateProviderNode {
         args: CreateProviderNodeArgs {
             ipv4,
