@@ -10,6 +10,7 @@ authors.workspace = true
 anyhow = { workspace = true }
 anchor-lang = { workspace = true }
 blockmesh-program = { path = "../../programs/blockmesh-program" }
+block-mesh-solana-client = { path = "../block-mesh-solana-client" }
 solana-client = { workspace = true }
 solana-sdk = { workspace = true }
 axum = { workspace = true }
