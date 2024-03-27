@@ -2,6 +2,7 @@ use crate::app_state::AppState;
 use anyhow::anyhow;
 use block_mesh_solana_client::helpers::sign_message;
 use block_mesh_solana_client::manager::FullRouteHeader;
+use hyper::http::HeaderValue;
 use std::sync::Arc;
 use uuid::Uuid;
 
@@ -11,11 +12,7 @@ pub async fn process_client_headers(
 ) -> anyhow::Result<FullRouteHeader> {
     let proxy_authorization = req.headers().get("Proxy-Authorization");
 
-    let nonce = Uuid::new_v4().to_string();
-    let _signed_message =
-        sign_message(&nonce, &app_state.solana_manager.read().await.get_keypair()).unwrap();
-
-    let solana_manager_auth: FullRouteHeader = match proxy_authorization {
+    let mut solana_manager_auth: FullRouteHeader = match proxy_authorization {
         None => {
             let msg = "proxy authorization header not found";
             tracing::error!(msg);
@@ -33,6 +30,21 @@ pub async fn process_client_headers(
         }
     };
 
+    let nonce = Uuid::new_v4().to_string();
+    let signed_message =
+        sign_message(&nonce, &app_state.solana_manager.read().await.get_keypair()).unwrap();
+    let pubkey = app_state.solana_manager.read().await.get_pubkey();
+
+    solana_manager_auth.add_provider_node_signature(
+        nonce,
+        signed_message,
+        pubkey,
+        "provider-node-forward".to_string(),
+    );
+    let json = serde_json::to_string(&solana_manager_auth)?;
+    let proxy_authorization = HeaderValue::from_str(&json)?;
+    req.headers_mut()
+        .insert("Proxy-Authorization", proxy_authorization);
     let token_manager = app_state.token_manager.read().await;
     let _token_details = token_manager.get(&solana_manager_auth.api_token);
     // match token_details {
