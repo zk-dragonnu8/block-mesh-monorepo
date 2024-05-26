@@ -1,4 +1,4 @@
-name = "cloudflare-worker-ip-data"
+name = "cloudflare-worker-tauri-releases"
 main = "build/worker/shim.mjs"
 compatibility_date = "2023-12-01"
 
