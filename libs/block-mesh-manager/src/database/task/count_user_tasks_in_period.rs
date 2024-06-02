@@ -8,7 +8,7 @@ use uuid::Uuid;
     ret,
     err
 )]
-pub(crate) async fn count_user_tasks_in_period(
+pub async fn count_user_tasks_in_period(
     transaction: &mut Transaction<'_, Postgres>,
     user_id: &Uuid,
     duration: u64,
