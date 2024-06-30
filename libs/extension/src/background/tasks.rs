@@ -1,21 +1,14 @@
 use anyhow::anyhow;
 use block_mesh_common::interfaces::server_api::{
-    GetTaskRequest, GetTaskResponse, SubmitTaskRequest, SubmitTaskResponse,
+    GetTaskRequest, GetTaskResponse, RunTaskResponse, SubmitTaskRequest, SubmitTaskResponse,
 };
 use leptos::*;
 use leptos_dom::tracing;
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
-use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use speed_test::Metadata;
 use std::str::FromStr;
 use uuid::Uuid;
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct RunTaskResponse {
-    pub status: i32,
-    pub raw: String,
-}
 
 #[tracing::instrument(name = "get_task", level = "trace", skip(api_token), err)]
 pub async fn get_task(
