@@ -1,18 +1,6 @@
-use crate::domain::task::TaskMethod;
+use crate::domain::task::GetTask;
 use crate::domain::task::TaskStatus;
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use sqlx::{Postgres, Transaction};
-use uuid::Uuid;
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct GetTask {
-    pub id: Uuid,
-    pub url: String,
-    pub method: TaskMethod,
-    pub headers: Option<Value>,
-    pub body: Option<Value>,
-}
 
 #[tracing::instrument(
     name = "Find task status",
